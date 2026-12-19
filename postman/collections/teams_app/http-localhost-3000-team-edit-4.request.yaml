@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:3000/team/edit/4
+description: ""
+url: http://localhost:3000/team/edit/4
+method: PUT
+body:
+  type: json
+  content: '{"name":"devops"}'
+order: 5000

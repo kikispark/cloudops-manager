@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { TeamEntity } from './entities/team.entity.js';
 import { Repository } from 'typeorm';
@@ -23,10 +27,27 @@ export class TeamService {
   }
 
   async createTeam(newTeam: CreateTeamDto) {
+    const existingTeam = await this.teamRepo.findOne({
+      where: { name: newTeam.name },
+      withDeleted: true,
+    });
+    if (existingTeam) {
+      throw new ConflictException(`Team "${newTeam.name}" already exists`);
+    }
     return await this.teamRepo.save(newTeam);
   }
 
   async updateTeam(id: number, newData: UpdateTeamDto) {
+    if (newData.name) {
+      const existingTeam = await this.teamRepo.findOne({
+        where: { name: newData.name },
+        withDeleted: true,
+      });
+      if (existingTeam && existingTeam.id !== id) {
+        throw new ConflictException(`Team "${newData.name}" already exists`);
+      }
+    }
+
     const updated = await this.teamRepo.preload({
       id: id,
       ...newData,

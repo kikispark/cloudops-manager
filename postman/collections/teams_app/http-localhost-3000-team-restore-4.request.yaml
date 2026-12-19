@@ -1,0 +1,9 @@
+$kind: http-request
+name: http://localhost:3000/team/restore/4
+description: ""
+url: http://localhost:3000/team/restore/4
+method: PATCH
+body:
+  type: json
+  content: ""
+order: 6000

@@ -1,0 +1,6 @@
+$kind: http-request
+name: http://localhost:3000/team/add
+description: ""
+url: http://localhost:3000/team/add
+method: GET
+order: 1000

@@ -38,14 +38,14 @@ export class TeamService {
   }
   async deleteTeam(id: number) {
     const res = await this.teamRepo.softDelete({ id: id });
-    if(res.affected === 0){
+    if (res.affected === 0) {
       throw new NotFoundException(`Team with ID ${id} not found`);
     }
   }
 
   async restoreTeam(id: number) {
     const res = await this.teamRepo.restore({ id: id });
-    if(res.affected === 0){
+    if (res.affected === 0) {
       throw new NotFoundException(`Team with ID ${id} not found`);
     }
   }

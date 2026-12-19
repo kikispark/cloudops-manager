@@ -3,7 +3,6 @@ import { TimeStamp } from '../../generics/timestamp.js';
 
 @Entity('team')
 export class TeamEntity extends TimeStamp {
-    
   @PrimaryGeneratedColumn()
   id: number;
 

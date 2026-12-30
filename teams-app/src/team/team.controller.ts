@@ -15,6 +15,8 @@ import { CreateTeamDto } from './DTO/add-team.dto.js';
 import { UpdateTeamDto } from './DTO/update-team.dto.js';
 import { JwtAuthGuard } from '../jwt-auth-guard/jwt-auth-guard.guard.js';
 import { JwtAdminGuard } from '../jwt-admin-guard/jwt-admin-guard.guard.js';
+import { ApiBearerAuth } from '@nestjs/swagger';
+@ApiBearerAuth()
 @UseGuards(JwtAuthGuard)
 @Controller('team')
 export class TeamController {

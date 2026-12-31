@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
 import { UserEntity } from './entities/user.entity.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -32,7 +32,7 @@ export class UsersService {
   }
   async updateRole(id: number, role: Role, connectedUSerId: number) {
     if (id === connectedUSerId) {
-      throw new NotFoundException(`You cannot change your own role`);
+      throw new ForbiddenException('You cannot change your own role');
     }
     await this.getUserById(id);
     await this.userRepo.update({ id: id }, { role: role });
